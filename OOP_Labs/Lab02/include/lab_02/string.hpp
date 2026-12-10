@@ -3,7 +3,7 @@
 #include <cstddef>
 #include <iostream>
 
-class String {
+class String final {
 private:
     char* data_{nullptr};
     std::size_t size_{0};
