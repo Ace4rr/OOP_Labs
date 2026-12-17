@@ -28,7 +28,7 @@ class CelestialBody{
         bool operator==(const CelestialBody& other) const;  
 };
         
-    class Star:public CelestialBody{
+    class Star final:public CelestialBody{
         private:
             double temperature_{0.0};
         public:
@@ -40,7 +40,7 @@ class CelestialBody{
             void read(std::istream& is) override;
             CelestialBody* clone() const override;
     };
-    class Planet:public CelestialBody{
+    class Planet final:public CelestialBody{
         private:
             double temperature_{0.0};
         public:
@@ -52,7 +52,7 @@ class CelestialBody{
             void read(std::istream& is) override;
             CelestialBody* clone() const override;
     };
-    class Moon:public CelestialBody{
+    class Moon final:public CelestialBody{
         private:
             double t_orbit_{0.0};
             double t_rot_{0.0};

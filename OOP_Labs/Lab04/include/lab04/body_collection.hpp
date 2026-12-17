@@ -3,13 +3,13 @@
 #include "lab04/celestial_body.hpp"
 
 namespace lab04 {
-struct TypeCounts {
+struct TypeCounts final {
     std::size_t stars{0};
     std::size_t planets{0};
     std::size_t moons{0};
 };
 
-class BodyCollection {
+class BodyCollection final {
 private:
     CelestialBody** data_{nullptr};
     std::size_t size_{0};

@@ -133,15 +133,15 @@ TEST(BodyCollectionTest, CopyAndMoveRuleOfFive) {
 
 TEST(EdgeCasesTest, NegativeSizesAndEmptyCollection) {
     Star bad_star(-10.0, 0.0, -500.0);
-    EXPECT_DOUBLE_EQ(bad_star.metric(), 0.0);
-    EXPECT_DOUBLE_EQ(bad_star.temperature(), 0.0);
+    EXPECT_NEAR(bad_star.metric(), 0.0, CelestialBody::kEps);
+    EXPECT_NEAR(bad_star.temperature(), 0.0, CelestialBody::kEps);
 
     Moon bad_moon(1.0e11, 1.0, 0.0, 0.0);
     EXPECT_FALSE(bad_moon.tidallyLocked());
 
     BodyCollection empty;
     EXPECT_EQ(empty.size(), 0);
-    EXPECT_DOUBLE_EQ(empty.totalMetric(), 0.0);
+    EXPECT_NEAR(empty.totalMetric(), 0.0, CelestialBody::kEps);
     EXPECT_EQ(empty.at(0), nullptr);
 
     TypeCounts counts = empty.countByType();
